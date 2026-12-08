@@ -69,15 +69,15 @@
 // ---- Optional: add ?name=Friend&father=Dad to the URL to personalise the first record.
 // Keep every other detail fictional. Never use anyone's real phone, ID, or address.
 const q = new URLSearchParams(location.search);
-const name   = (q.get("name")   || "Chotu Nakli").slice(0,40);
-const father = (q.get("father") || "Papa Nakli").slice(0,40);
+const name   = (q.get("name")   || "Arjun Mohali").slice(0,40);
+const father = (q.get("father") || "Shivshankar Mmaholi").slice(0,40);
 
 const records = [
   { Name:name, Father:father,
-    Phones:"0000000001, 0000000002, 0000000003",
+    Phones:"620xxxx694, 8603xx8623, 703390xxxx",
     Region:"NOWHERE JIO;AIRTEL ZZ&XX",
     "Doc No":"000000000000",
-    Address:"C/O "+father+", Gali No. 420, Nakli Nagar, Dummy Pur, Fakestan, 000000",
+    Address:"C/O "+father+", BIHAR JIO;AIRTEL BHR&JHR",
     locked:false },
   { Name:"Bablu Jhootha", Father:"Sachin Jhootha", Phones:"0000000011, 0000000012", Region:"TESTLAND JIO;AIRTEL TT&LL", "Doc No":"111111111111", Address:"C/O Sachin Jhootha, Makaan No. 0, Kalpanik Colony, Imaginabad, 000001", locked:true },
   { Name:"Gudiya Banawati", Father:"Raju Banawati", Phones:"0000000021, 0000000022", Region:"MAYA JIO;AIRTEL MM&AA", "Doc No":"222222222222", Address:"C/O Raju Banawati, Gali No. 7, Jaali Chowk, Pretend Nagar, 000002", locked:true },
@@ -89,7 +89,7 @@ records.forEach((r,i)=>{
   const sec = document.createElement("section");
   sec.className = "rec" + (r.locked ? " locked" : "");
   const h = document.createElement("h2");
-  h.textContent = "📌 [#" + (i+1) + "] LEAK RECORD";
+  h.textContent = "📌 [#" + (i+1) + "] LEAK VIDEOS";
   sec.appendChild(h);
   ["Name","Father","Phones","Region","Doc No","Address"].forEach(k=>{
     const row = document.createElement("div"); row.className="row";
