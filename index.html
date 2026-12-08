@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>NULLGATE // Breach Intel</title>
+<style>
+:root{--bg:#03060c;--panel:#07111d;--line:#12324a;--cyan:#27e6ff;--mag:#ff2d95;--amber:#ffc247;--text:#cfe9f5;--dim:#5f8196}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:ui-monospace,"Cascadia Mono","Courier New",monospace;min-height:100%}
+body{background-image:linear-gradient(rgba(39,230,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(39,230,255,.05) 1px,transparent 1px);background-size:44px 44px}
+body::after{content:"";position:fixed;left:0;right:0;height:120px;top:-120px;pointer-events:none;z-index:3;background:linear-gradient(transparent,rgba(39,230,255,.07),transparent);animation:scan 7s linear infinite}
+@keyframes scan{to{transform:translateY(calc(100vh + 240px))}}
+header{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line);background:#050c15cc;position:sticky;top:0;z-index:4;backdrop-filter:blur(6px)}
+.brand{font-weight:700;font-size:20px;letter-spacing:.14em;color:var(--cyan);text-shadow:0 0 12px #27e6ff88}
+.brand small{display:block;font-size:11px;color:var(--dim);letter-spacing:.08em;font-weight:400}
+.tools{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tools button{background:transparent;border:1px solid var(--line);color:var(--dim);padding:5px 10px;font:inherit;font-size:12px;cursor:pointer}
+.tools button.on,.tools button:hover{color:var(--cyan);border-color:var(--cyan)}
+#clock{color:var(--amber);font-size:13px}
+.wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;padding:16px 18px;max-width:1200px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);position:relative;padding:14px}
+.panel::before{content:"";position:absolute;top:-1px;left:-1px;width:14px;height:14px;border-top:2px solid var(--cyan);border-left:2px solid var(--cyan)}
+.panel::after{content:"";position:absolute;bottom:-1px;right:-1px;width:14px;height:14px;border-bottom:2px solid var(--mag);border-right:2px solid var(--mag)}
+.ph{font-size:12px;color:var(--dim);letter-spacing:.12em;margin:0 0 10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.stat b{display:block;font-size:24px;color:var(--cyan);font-variant-numeric:tabular-nums}
+.stat span{font-size:11px;color:var(--dim)}
+.rec{border:1px solid var(--line);padding:12px 14px;margin-bottom:12px;position:relative;background:#050d17}
+.rec.open{border-color:#1b6f86}
+.rec h3{margin:0 0 8px;font-size:15px;color:var(--cyan);display:flex;justify-content:space-between;gap:8px}
+.tag{font-size:11px;padding:2px 7px;border:1px solid var(--mag);color:var(--mag);white-space:nowrap}
+.open .tag{border-color:var(--cyan);color:var(--cyan)}
+.row{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:4px 0;font-size:14px;line-height:1.45;border-top:1px dashed #0f2a3d}
+.row:first-of-type{border-top:0}
+.k{color:var(--dim)}.v{word-break:break-word}
+.lock .v{filter:blur(7px);user-select:none}
+.act{margin-top:10px}
+.btn{background:var(--cyan);color:#001018;border:0;padding:9px 16px;font:inherit;font-weight:700;letter-spacing:.06em;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--dim);clip-path:none}
+.btn:focus-visible,.tools button:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.prog{color:var(--amber);font-variant-numeric:tabular-nums}
+#feed{height:340px;overflow:hidden;font-size:12px;line-height:1.6;color:#7fd8e8}
+#feed div:nth-last-child(-n+2){color:var(--amber)}
+#feed .bad{color:var(--mag)}
+footer{text-align:center;color:#3f5d70;font-size:11px;padding:6px 18px 28px}
+#ov{position:fixed;inset:0;z-index:20;background:#02050ae8;backdrop-filter:blur(4px);display:none;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px}
+#ov.on{display:flex}
+#ov .big{font-size:clamp(52px,16vw,120px);color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums;text-shadow:0 0 24px #ffc24755;margin:10px 0}
+.bar{width:min(440px,84vw);height:8px;border:1px solid var(--cyan);margin:14px 0}
+.bar i{display:block;height:100%;width:0;background:var(--cyan);box-shadow:0 0 10px var(--cyan)}
+.btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap;justify-content:center}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">NULLGATE<small data-i="sub"></small></div>
+  <div class="tools">
+    <span id="clock"></span>
+    <button data-l="en">EN</button><button data-l="bn">বাংলা</button><button data-l="hi">हिन्दी</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <section>
+    <div class="stats">
+      <div class="panel stat"><b id="s1">0</b><span data-i="indexed"></span></div>
+      <div class="panel stat"><b id="s2">0</b><span data-i="nodes"></span></div>
+      <div class="panel stat"><b id="s3">0ms</b><span data-i="lat"></span></div>
+    </div>
+    <div class="panel">
+      <p class="ph" data-i="records"></p>
+      <div id="recs"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <p class="ph" data-i="feed"></p>
+    <div id="feed"></div>
+  </section>
+</div>
+<footer data-i="sim"></footer>
+
+<div id="ov" role="dialog" aria-modal="true">
+  <div id="ovT" style="color:var(--mag);letter-spacing:.14em"></div>
+  <div class="bar" id="bar"><i id="fill"></i></div>
+  <div class="big" id="big" style="display:none">30:00</div>
+  <div id="ovS" style="color:var(--dim);max-width:440px;line-height:1.5"></div>
+  <div class="btns">
+    <button class="btn alt" id="back"></button>
+    <button class="btn alt" id="abort"></button>
+  </div>
+</div>
+
+<script>
+const T={
+ en:{sub:"BREACH INTELLIGENCE TERMINAL",indexed:"RECORDS INDEXED",nodes:"NODES ONLINE",lat:"LATENCY",records:"LEAKED RECORDS",feed:"LIVE NETWORK FEED",
+  sim:"Simulation interface. All records shown are fictional.",decrypt:"DECRYPT",locked:"ENCRYPTED",open:"UNSEALED",dec:"DECRYPTING",
+  back:"BACK TO DASHBOARD",abort:"ABORT",ovLocked:"RECORD LOCKED",ovBrute:"BRUTE-FORCING KEY",ovWait:"Key exchange queued. Estimated time to unseal:",
+  name:"Name",father:"Father",phones:"Phones",region:"Region",doc:"ID Doc No",address:"Address",rec:"LEAK RECORD"},
+ bn:{sub:"ব্রিচ ইন্টেলিজেন্স টার্মিনাল",indexed:"ইনডেক্স করা রেকর্ড",nodes:"অনলাইন নোড",lat:"লেটেন্সি",records:"ফাঁস হওয়া রেকর্ড",feed:"লাইভ নেটওয়ার্ক ফিড",
+  sim:"সিমুলেশন ইন্টারফেস। এখানের সব রেকর্ড কাল্পনিক।",decrypt:"ডিক্রিপ্ট",locked:"এনক্রিপ্টেড",open:"আনসিলড",dec:"ডিক্রিপ্ট হচ্ছে",
+  back:"ড্যাশবোর্ডে ফিরুন",abort:"বাতিল",ovLocked:"রেকর্ড লক করা",ovBrute:"কী ব্রুট-ফোর্স হচ্ছে",ovWait:"কী এক্সচেঞ্জ সারিতে আছে। খুলতে আনুমানিক সময়:",
+  name:"নাম",father:"পিতা",phones:"ফোন",region:"অঞ্চল",doc:"আইডি নম্বর",address:"ঠিকানা",rec:"লিক রেকর্ড"},
+ hi:{sub:"ब्रीच इंटेलिजेंस टर्मिनल",indexed:"इंडेक्स रिकॉर्ड",nodes:"ऑनलाइन नोड",lat:"लेटेंसी",records:"लीक रिकॉर्ड",feed:"लाइव नेटवर्क फ़ीड",
+  sim:"सिमुलेशन इंटरफ़ेस। यहाँ दिखाए सभी रिकॉर्ड काल्पनिक हैं।",decrypt:"डिक्रिप्ट",locked:"एन्क्रिप्टेड",open:"अनसील्ड",dec:"डिक्रिप्ट हो रहा है",
+  back:"डैशबोर्ड पर वापस",abort:"रद्द करें",ovLocked:"रिकॉर्ड लॉक है",ovBrute:"की ब्रूट-फ़ोर्स हो रही है",ovWait:"की एक्सचेंज कतार में है। खुलने का अनुमानित समय:",
+  name:"नाम",father:"पिता",phones:"फ़ोन",region:"क्षेत्र",doc:"आईडी नंबर",address:"पता",rec:"लीक रिकॉर्ड"}
+};
+// All data below is fictional placeholder content.
+const R=[
+ {name:"Arjun Nakli",father:"Shiv Nakli",phones:"0000000001, 0000000002, 0000000003",region:"NOWHERE JIO;AIRTEL ZZ&XX",doc:"000000000000",address:"C/O Shiv Nakli, Gali No. 420, Nakli Nagar, Dummy Pur, Fakestan, 000000",open:true},
+ {name:"Bablu Jhootha",father:"Sachin Jhootha",phones:"0000000011, 0000000012",region:"TESTLAND JIO;AIRTEL TT&LL",doc:"111111111111",address:"C/O Sachin Jhootha, Makaan No. 0, Kalpanik Colony, Imaginabad, 000001"},
+ {name:"Gudiya Banawati",father:"Raju Banawati",phones:"0000000021, 0000000022",region:"MAYA JIO;AIRTEL MM&AA",doc:"222222222222",address:"C/O Raju Banawati, Gali No. 7, Jaali Chowk, Pretend Nagar, 000002"},
+ {name:"Montu Farzi",father:"Bhola Farzi",phones:"0000000031, 0000000032",region:"SAPNA JIO;AIRTEL SS&NN",doc:"333333333333",address:"C/O Bhola Farzi, Plot 13, Khayali Gaon, Lorem Ipsum, 000003"}
+];
+const MIN=30;
+let lang="en";
+try{lang=localStorage.getItem("lang")||"en"}catch(e){}
+let ends={};
+try{ends=JSON.parse(localStorage.getItem("ends")||"{}")}catch(e){}
+const saveEnds=()=>{try{localStorage.setItem("ends",JSON.stringify(ends))}catch(e){}};
+const $=id=>document.getElementById(id), t=k=>T[lang][k];
+const fmt=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+let ovIdx=null, bruteTimer=null;
+
+function applyLang(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("back").textContent=t("back"); $("abort").textContent=t("abort");
+  render(); if(ovIdx!==null) paintOv();
+}
+function render(){
+  const box=$("recs"); box.textContent="";
+  R.forEach((r,i)=>{
+    const open=r.open||(ends[i]&&ends[i]<=Date.now()&&false); // unsealed state handled by r.open
+    const running=ends[i]&&ends[i]>Date.now();
+    const d=document.createElement("div"); d.className="rec "+(r.open?"open":"lock");
+    const h=document.createElement("h3");
+    const a=document.createElement("span"); a.textContent="📌 [#"+(i+1)+"] "+t("rec");
+    const g=document.createElement("span"); g.className="tag"; g.textContent=r.open?t("open"):(running?t("dec"):t("locked"));
+    h.append(a,g); d.appendChild(h);
+    ["name","father","phones","region","doc","address"].forEach(k=>{
+      const row=document.createElement("div"); row.className="row";
+      const kk=document.createElement("div"); kk.className="k"; kk.textContent=t(k)+":";
+      const vv=document.createElement("div"); vv.className="v"; vv.textContent=r[k];
+      row.append(kk,vv); d.appendChild(row);
+    });
+    if(!r.open){
+      const act=document.createElement("div"); act.className="act";
+      if(running){
+        const p=document.createElement("span"); p.className="prog"; p.dataset.idx=i; p.textContent=t("dec")+" "+fmt(Math.round((ends[i]-Date.now())/1000))+"  ";
+        const b=document.createElement("button"); b.className="btn alt"; b.textContent="⏱"; b.onclick=()=>openOv(i,true);
+        act.append(p,b);
+      }else{
+        const b=document.createElement("button"); b.className="btn"; b.textContent=t("decrypt"); b.onclick=()=>startDecrypt(i);
+        act.appendChild(b);
+      }
+      d.appendChild(act);
+    }
+    box.appendChild(d);
+  });
+}
+// overlay
+function paintOv(){
+  $("ovT").textContent=t("ovLocked")+" #"+(ovIdx+1);
+}
+function openOv(i,skipBrute){
+  ovIdx=i; paintOv(); $("ov").classList.add("on");
+  if(skipBrute){showCount()}else{
+    $("bar").style.display="block"; $("big").style.display="none"; $("fill").style.width="0"; $("ovS").textContent=t("ovBrute");
+  }
+}
+function showCount(){ $("bar").style.display="none"; $("big").style.display="block"; $("ovS").textContent=t("ovWait"); tick(); }
+function closeOv(){ $("ov").classList.remove("on"); clearInterval(bruteTimer); ovIdx=null; render(); }
+function startDecrypt(i){
+  openOv(i,false); let p=0; clearInterval(bruteTimer);
+  bruteTimer=setInterval(()=>{
+    p+=3+Math.random()*5; $("fill").style.width=Math.min(p,100)+"%";
+    if(p>=100){clearInterval(bruteTimer); if(!ends[i]||ends[i]<Date.now()){ends[i]=Date.now()+MIN*60000; saveEnds();} showCount(); render();}
+  },150);
+}
+$("back").onclick=closeOv;
+$("abort").onclick=()=>{ if(ovIdx!==null){delete ends[ovIdx]; saveEnds();} closeOv(); };
+document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&ovIdx!==null) closeOv(); });
+
+function tick(){
+  Object.keys(ends).forEach(k=>{
+    const left=Math.round((ends[k]-Date.now())/1000);
+    if(left<=0){ R[k].open=true; delete ends[k]; saveEnds(); if(ovIdx==k) closeOv(); else render(); }
+  });
+  if(ovIdx!==null&&ends[ovIdx]) $("big").textContent=fmt(Math.max(0,Math.round((ends[ovIdx]-Date.now())/1000)));
+  document.querySelectorAll(".prog").forEach(p=>{const e=ends[p.dataset.idx]; if(e) p.textContent=t("dec")+" "+fmt(Math.max(0,Math.round((e-Date.now())/1000)))+"  ";});
+}
+setInterval(tick,1000);
+
+// header clock + stats + feed
+setInterval(()=>{$("clock").textContent=new Date().toISOString().slice(0,19).replace("T"," ")+" UTC"},1000);
+let idx=1284391; 
+setInterval(()=>{idx+=Math.floor(Math.random()*40);$("s1").textContent=idx.toLocaleString("en-US");$("s2").textContent=(212+Math.floor(Math.random()*9));$("s3").textContent=(18+Math.floor(Math.random()*30))+"ms"},1300);
+const ev=["handshake ok","tunnel established","packet relayed","shard synced","index rebuilt","cache warmed","key rotated"];
+const bad=["firewall rule bypassed","token rejected, retrying","honeypot flagged, rerouting"];
+function line(){
+  const f=$("feed"), d=document.createElement("div"), n=()=>Math.floor(Math.random()*254)+1;
+  const isBad=Math.random()<.14;
+  if(isBad) d.className="bad";
+  const msg=isBad?bad[Math.floor(Math.random()*bad.length)]:ev[Math.floor(Math.random()*ev.length)];
+  d.textContent="["+new Date().toTimeString().slice(0,8)+"] "+n()+"."+n()+"."+n()+"."+n()+":"+(1024+Math.floor(Math.random()*60000))+"  "+msg;
+  f.appendChild(d); while(f.children.length>22) f.removeChild(f.firstChild);
+}
+setInterval(line,650); for(let i=0;i<12;i++) line();
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{lang=b.dataset.l;try{localStorage.setItem("lang",lang)}catch(e){}applyLang()});
+applyLang(); tick();
+</script>
+</body>
+</html>
